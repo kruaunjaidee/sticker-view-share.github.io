@@ -50,50 +50,69 @@
             background-position: right 0.5rem center;
             background-size: 1.5em;
         }
+        .fixed-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 10;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .scrollable-content {
+            margin-top: 180px; /* Adjust based on header height */
+            overflow-y: auto;
+            max-height: calc(100vh - 180px); /* Ensure content fits within viewport */
+        }
     </style>
 </head>
-<body class="bg-gray-100 text-gray-900 p-8">
-    <div class="max-w-7xl mx-auto">
-        <h1 class="text-3xl font-bold text-center mb-8">LINE Stickers Viewer</h1>
-        <div class="flex flex-col sm:flex-row justify-between items-center mb-8 space-y-4 sm:space-y-0">
-            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full sm:w-auto">
-                <div class="flex flex-col w-full sm:w-1/2">
-                    <label for="package-select-bot" class="text-lg font-semibold mb-2">Sticker for Bot&Share</label>
-                    <select id="package-select-bot" class="bg-gray-300 text-gray-900 px-4 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">Select a Package</option>
-                        <option value="11537">11537 - Brown & Cony & Sally: Animated Special</option>
-                        <option value="11538">11538 - CHOCO & Friends: Animated Special</option>
-                        <option value="11539">11539 - UNIVERSTAR BT21: Animated Special</option>
-                    </select>
-                </div>
-                <div class="flex flex-col w-full sm:w-1/2">
-                    <label for="package-select-share" class="text-lg font-semibold mb-2">Sticker for Bot</label>
-                    <select id="package-select-share" class="bg-gray-300 text-gray-900 px-4 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">Select a Package</option>
-                        <option value="446">446 - Moon: Special Edition</option>
-                        <option value="789">789 - Sally: Special Edition</option>
-                        <option value="1070">1070 - Moon: Special Edition</option>
-                        <option value="6136">6136 - LINE Characters: Making Amends</option>
-                        <option value="6325">6325 - Brown and Cony Fun Size Pack</option>
-                        <option value="6359">6359 - Brown and Cony Fun Size Pack</option>
-                        <option value="6362">6362 - Brown and Cony Fun Size Pack</option>
-                        <option value="6370">6370 - Brown and Cony Fun Size Pack</option>
-                        <option value="6632">6632 - LINE Characters: Making Amends</option>
-                        <option value="8515">8515 - LINE Characters: Pretty Phrases</option>
-                        <option value="8522">8522 - LINE Characters: Pretty Phrases</option>
-                        <option value="8525">8525 - LINE Characters: Pretty Phrases</option>
-                    </select>
+<body class="bg-gray-100 text-gray-900 mt-5">
+    <div class="fixed-header p-4">
+        <div class="max-w-7xl mx-auto">
+            <h1 class="text-3xl font-bold text-center mb-4">LINE Stickers Viewer</h1>
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-4 space-y-4 sm:space-y-0">
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 w-full sm:w-auto">
+                    <div class="flex flex-col w-full sm:w-1/2">
+                        <label for="package-select-bot" class="text-lg font-semibold mb-2">Sticker for Bot&Share</label>
+                        <select id="package-select-bot" class="bg-gray-300 text-gray-900 px-4 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select a Package</option>
+                            <option value="11537">11537 - Brown & Cony & Sally: Animated Special</option>
+                            <option value="11538">11538 - CHOCO & Friends: Animated Special</option>
+                            <option value="11539">11539 - UNIVERSTAR BT21: Animated Special</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col w-full sm:w-1/2">
+                        <label for="package-select-share" class="text-lg font-semibold mb-2">Sticker for Bot</label>
+                        <select id="package-select-share" class="bg-gray-300 text-gray-900 px-4 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select a Package</option>
+                            <option value="446">446 - Moon: Special Edition</option>
+                            <option value="789">789 - Sally: Special Edition</option>
+                            <option value="1070">1070 - Moon: Special Edition</option>
+                            <option value="6136">6136 - LINE Characters: Making Amends</option>
+                            <option value="6325">6325 - Brown and Cony Fun Size Pack</option>
+                            <option value="6359">6359 - Brown and Cony Fun Size Pack</option>
+                            <option value="6362">6362 - Brown and Cony Fun Size Pack</option>
+                            <option value="6370">6370 - Brown and Cony Fun Size Pack</option>
+                            <option value="6632">6632 - LINE Characters: Making Amends</option>
+                            <option value="8515">8515 - LINE Characters: Pretty Phrases</option>
+                            <option value="8522">8522 - LINE Characters: Pretty Phrases</option>
+                            <option value="8525">8525 - LINE Characters: Pretty Phrases</option>
+                        </select>
+                    </div>
                 </div>
             </div>
         </div>
+    </div>
 
-        <div class="mb-12">
-            <h2 class="text-2xl font-semibold mb-4">Sticker for Bot&Share</h2>
-            <div id="sticker-container-bot"></div>
-        </div>
-        <div>
-            <h2 class="text-2xl font-semibold mb-4">Sticker for Bot</h2>
-            <div id="sticker-container-share"></div>
+    <div class="scrollable-content p-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-12">
+                <h2 class="text-2xl font-semibold mb-4">Sticker for Bot&Share</h2>
+                <div id="sticker-container-bot"></div>
+            </div>
+            <div>
+                <h2 class="text-2xl font-semibold mb-4">Sticker for Bot</h2>
+                <div id="sticker-container-share"></div>
+            </div>
         </div>
     </div>
 
